@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080817">
+  <title>ConDitkr Studio</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="brand">
+    <img src="conditor-logo.png" alt="ConDitkr" class="logo"
+         onerror="this.style.display='none'">
+    <div>
+      <h2>ConDitkr Studio</h2>
+      <small>Ultimate Photo & Video Editor</small>
+    </div>
+  </div>
+  <button id="themeBtn" onclick="toggleTheme()">🌙</button>
+</header>
+
+<main class="container">
+
+  <section class="welcome">
+    <h1>Welcome to <span>ConDitkr</span></h1>
+    <p>Kreativitas tanpa batas. Edit foto, video dan audio dalam satu aplikasi.</p>
+  </section>
+
+  <section class="panel">
+    <h3>📂 Import Media</h3>
+    <div class="import-grid">
+      <label class="import-btn">
+        🖼️ Foto
+        <input type="file" id="photoInput" accept="image/*" hidden>
+      </label>
+      <label class="import-btn">
+        🎬 Video
+        <input type="file" id="videoInput" accept="video/*" hidden>
+      </label>
+      <label class="import-btn">
+        🎵 Audio
+        <input type="file" id="audioInput" accept="audio/*" hidden>
+      </label>
+    </div>
+
+    <div id="preview" class="preview">
+      <p>Preview media akan muncul di sini</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h3>✨ Photo & Video Tools</h3>
+    <div class="tools-grid">
+      <button onclick="tool('crop')">✂️ Crop</button>
+      <button onclick="tool('rotate')">🔄 Rotate</button>
+      <button onclick="tool('flip')">↔️ Flip</button>
+      <button onclick="tool('brightness')">☀️ Brightness</button>
+      <button onclick="tool('contrast')">◐ Contrast</button>
+      <button onclick="tool('saturate')">🌈 Saturation</button>
+      <button onclick="tool('grayscale')">⚫ Grayscale</button>
+      <button onclick="tool('blur')">💧 Blur</button>
+      <button onclick="tool('sepia')">🟤 Sepia</button>
+      <button onclick="tool('reset')">♻️ Reset</button>
+      <button onclick="tool('mirror')">🪞 Mirror</button>
+      <button onclick="tool('sharpen')">🔍 Sharpen</button>
+      <button onclick="tool('vintage')">📷 Vintage</button>
+      <button onclick="tool('invert')">🎨 Invert</button>
+      <button onclick="tool('posterize')">🖌️ Posterize</button>
+      <button onclick="tool('save')">💾 Save</button>
+      <button onclick="tool('resize')">📐 Resize</button>
+      <button onclick="tool('watermark')">💧 Watermark</button>
+      <button onclick="tool('border')">🖼️ Border</button>
+      <button onclick="tool('fullscreen')">⛶ Fullscreen</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h3>🎞️ Video Studio</h3>
+    <div class="tools-grid">
+      <button onclick="tool('videoPlay')">▶️ Play</button>
+      <button onclick="tool('videoPause')">⏸️ Pause</button>
+      <button onclick="tool('videoMute')">🔇 Mute</button>
+      <button onclick="tool('videoDownload')">⬇️ Download</button>
+      <button onclick="tool('videoSpeed')">⚡ Speed</button>
+      <button onclick="tool('videoLoop')">🔁 Loop</button>
+      <button onclick="tool('videoFullscreen')">⛶ Fullscreen</button>
+      <button onclick="tool('videoSnapshot')">📸 Snapshot</button>
+      <button onclick="tool('videoVolume')">🔊 Volume</button>
+      <button onclick="tool('videoReset')">♻️ Reset</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h3>🔊 Text to Voice</h3>
+    <textarea id="voiceText" rows="5"
+      placeholder="Masukkan teks sebanyak yang didukung browser..."></textarea>
+
+    <label for="voiceSelect">Pilih suara:</label>
+    <select id="voiceSelect"></select>
+
+    <label for="voiceRate">Kecepatan suara</label>
+    <input id="voiceRate" type="range" min="0.5" max="2" step="0.1" value="1">
+
+    <label for="voicePitch">Nada suara</label>
+    <input id="voicePitch" type="range" min="0.5" max="2" step="0.1" value="1">
+
+    <div class="action-grid">
+      <button onclick="speakText()">▶️ Speak</button>
+      <button onclick="pauseSpeech()">⏸️ Pause</button>
+      <button onclick="resumeSpeech()">▶️ Resume</button>
+      <button onclick="stopSpeech()">⏹️ Stop</button>
+    </div>
+    <p id="voiceStatus">Memuat daftar suara...</p>
+    <small>Jumlah dan jenis suara bergantung pada mesin TTS perangkat.</small>
+  </section>
+
+  <section class="panel">
+    <h3>📤 Export & Share</h3>
+    <div class="tools-grid">
+      <button onclick="exportImage()">💾 Save Image</button>
+      <button onclick="shareMedia()">📤 Share</button>
+      <button onclick="setWallpaper()">🌅 Wallpaper</button>
+      <button onclick="exportImage()">🖼️ Export Image</button>
+      <button onclick="importToApp()">📥 Import</button>
+      <button onclick="tool('copyImage')">📋 Copy</button>
+      <button onclick="tool('download')">⬇️ Download</button>
+      <button onclick="tool('clear')">🗑️ Clear</button>
+      <button onclick="tool('info')">ℹ️ Info</button>
+      <button onclick="tool('help')">❓ Help</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h3>📝 Text Editor</h3>
+    <input id="overlayText" placeholder="Masukkan teks untuk gambar">
+    <button onclick="addText()">Add Text</button>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 ConDitkr Studio</p>
+  <small>Made for creators 💜</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
